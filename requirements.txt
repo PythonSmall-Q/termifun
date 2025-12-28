@@ -1,0 +1,181 @@
+# TermiFun - Requirements
+
+## Python Version
+- Python 3.7 or higher
+
+## Standard Library Dependencies
+This collection uses only Python's standard library - no external packages required!
+
+### Required Modules (all standard library):
+- `os` - Operating system interface
+- `sys` - System-specific parameters
+- `random` - Random number generation
+- `time` - Time access and conversions
+- `msvcrt` - Windows console I/O (Windows only)
+- `subprocess` - Subprocess management (launcher)
+- `enum` - Enumeration support
+- `dataclasses` - Data class decorator
+- `typing` - Type hints support
+- `copy` - Copy operations (NETRUNNER only)
+
+## Platform Support
+
+### Windows
+- ✅ Fully supported
+- Uses `msvcrt` for keyboard input
+- ANSI colors enabled via `os.system('color')`
+
+### Linux/macOS
+- ⚠️ Partially supported
+- Keyboard input needs adaptation (use `termios` or `curses`)
+- ANSI colors work natively
+
+## Terminal Requirements
+
+### Required Features:
+- ANSI color code support
+- Minimum terminal size: 80x30 characters
+- UTF-8 encoding support (for box drawing characters)
+
+### Recommended Terminals:
+
+**Windows:**
+- Windows Terminal (recommended)
+- PowerShell
+- Command Prompt (Windows 10+)
+
+**Linux:**
+- GNOME Terminal
+- Konsole
+- xterm
+- Any modern terminal emulator
+
+**macOS:**
+- Terminal.app
+- iTerm2
+- Alacritty
+
+## Installation
+
+No installation required! Just run:
+
+```bash
+python launcher.py
+```
+
+## Games Included
+
+All 5 games have zero external dependencies:
+
+1. **NETRUNNER** - Hacking roguelike
+2. **CYBER SNAKE** - Classic snake game
+3. **BLOCK DROP** - Tetris-style puzzle
+4. **DUNGEON QUEST** - Dungeon crawler
+5. **MEMORY MATCH** - Memory puzzle
+
+## Optional Enhancements
+
+For the best experience:
+
+1. **Use a modern terminal** with full Unicode support
+2. **Set terminal to at least 80x30** character size
+3. **Enable ANSI colors** (usually enabled by default)
+4. **Use a monospace font** like:
+   - Consolas
+   - Courier New
+   - Fira Code
+   - JetBrains Mono
+
+## Troubleshooting
+
+### Colors not showing (Windows):
+- Use Windows Terminal or Windows 10+ Command Prompt
+- The launcher automatically runs `os.system('color')` to enable colors
+
+### Keyboard input issues (Linux/macOS):
+- The current version uses Windows-specific `msvcrt`
+- For Unix systems, games can be adapted to use `curses` or `termios`
+- This is a known limitation and may be addressed in future updates
+
+### Box drawing characters broken:
+- Ensure terminal encoding is set to UTF-8
+- Try a different terminal emulator
+- Check font supports Unicode box-drawing characters
+
+## File Structure
+
+```
+termifun/
+├── launcher.py          # Main launcher (no deps)
+├── games/
+│   ├── netrunner.py     # Hacking game (no deps)
+│   ├── snake.py         # Snake game (no deps)
+│   ├── blockdrop.py     # Tetris game (no deps)
+│   ├── dungeon.py       # Dungeon game (no deps)
+│   └── memory.py        # Memory game (no deps)
+└── requirements.txt     # This file
+```
+
+## Performance
+
+- **RAM Usage**: ~10-50 MB per game
+- **CPU Usage**: Minimal (<5%)
+- **Disk Space**: <1 MB total
+- **Network**: Not required (100% offline)
+
+The collection is very lightweight and should run on any system capable of running Python.
+
+## Development Requirements
+
+If you want to modify the games:
+
+### Code Style:
+- PEP 8 compliant
+- Type hints where applicable
+- Docstrings for functions and classes
+
+### Testing:
+```bash
+# Test launcher
+python launcher.py
+
+# Test individual games
+python games/netrunner.py
+python games/snake.py
+python games/blockdrop.py
+python games/dungeon.py
+python games/memory.py
+
+# Syntax check
+python -m py_compile launcher.py
+python -m py_compile games/*.py
+```
+
+## Compatibility Matrix
+
+| Platform | Python 3.7 | Python 3.8 | Python 3.9 | Python 3.10+ |
+|----------|------------|------------|------------|--------------|
+| Windows  | ✅         | ✅         | ✅         | ✅           |
+| Linux    | ⚠️         | ⚠️         | ⚠️         | ⚠️           |
+| macOS    | ⚠️         | ⚠️         | ⚠️         | ⚠️           |
+
+✅ Fully supported  
+⚠️ Requires keyboard input adaptation
+
+## Future Plans
+
+To improve cross-platform support:
+- [ ] Add `curses` support for Unix systems
+- [ ] Implement `termios` keyboard input
+- [ ] Detect platform and use appropriate input method
+- [ ] Add colorama for better Windows color support
+
+Currently, all games work perfectly on Windows with zero setup!
+
+## Notes
+
+- ✅ No internet connection required
+- ✅ No graphics card needed
+- ✅ No external dependencies
+- ✅ Fully offline single-player experience
+- ✅ Zero installation - just run and play!
